@@ -1,0 +1,12 @@
+@if (notifications.length > 0) {
+  <section class="card" id="notifications">
+    <div class="icon">#</div>
+    <div>
+      <h2>Zone de notifications</h2>
+      <p>Vous avez {{ notifications.length }} nouvelle(s) notification(s).</p>
+      @for (notification of notifications; track notification) {
+        <p class="notification">{{ notification }}</p>
+      }
+    </div>
+  </section>
+}

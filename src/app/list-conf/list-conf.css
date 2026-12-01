@@ -1,0 +1,8 @@
+input { padding: 8px; width: 280px; margin: 10px 0; }
+.card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 10px 0; }
+button { color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+.btn-green  { background: #2e9e4f; }
+.btn-orange { background: #f0932b; }
+.btn-red    { background: #d63031; cursor: not-allowed; }
+.select-button { margin-right: 8px; color: #174ea6; background: #e8f0fe; }
+.card h3 { margin-top: 0; }

@@ -1,0 +1,31 @@
+<h2>Liste des conférences à venir</h2>
+
+<input type="text" placeholder="Rechercher par titre..." [(ngModel)]="searchText" />
+
+@for (c of filteredConferences; track c.id) {
+  <div class="card">
+    <h3>{{ c.title | uppercase }}</h3>
+    <p>{{ c.description }}</p>
+    <p>📅 {{ c.date | date:'dd/MM/yyyy HH:mm' }} — 📍 {{ c.place }}</p>
+    <p>Participants : {{ c.nbParticipants }} / {{ c.maxParticipants }}
+       (places restantes : {{ remainingPlaces(c) }})</p>
+
+    <button type="button" class="select-button"
+            [attr.aria-pressed]="selectedConference?.id === c.id"
+            (click)="selectConference(c)">
+      {{ selectedConference?.id === c.id ? 'Conférence sélectionnée' : 'Voir les détails' }}
+    </button>
+
+    <button type="button" [ngClass]="buttonClass(c)"
+            [disabled]="remainingPlaces(c) === 0"
+            (click)="register(c)">
+      S'inscrire
+    </button>
+  </div>
+} @empty {
+  <p>Aucune conférence n'est enregistrée.</p>
+}
+
+<app-conf [conference]="selectedConference"
+          (reserve)="reserveSelectedConference($event)"
+          (back)="returnToList()" />

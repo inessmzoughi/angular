@@ -1,0 +1,5 @@
+<nav class="navbar" aria-label="Navigation principale">
+  @for (l of links; track l.label) {
+    <a [routerLink]="l.target">{{ l.label }}</a>
+  }
+</nav>
