@@ -1,29 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Conference } from '../models/conference';
+import { ConferenceStore } from '../models/conference-store';
 import { Conf } from './conf/conf';
 
 @Component({
   selector: 'app-list-conf',
-  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, Conf],
+  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, Conf, RouterLink, RouterOutlet],
   templateUrl: './list-conf.html',
   styleUrl: './list-conf.css'
 })
 export class ListConf {
+  private readonly store = inject(ConferenceStore);
   searchText = '';
   selectedConference: Conference | null = null;
 
-  conferences: Conference[] = [
-    { id: 1, title: 'Angular en pratique', description: 'Composants, signals et contrôle de flux',
-      date: new Date('2027-01-15T09:00:00'), place: 'Tunis', maxParticipants: 100, nbParticipants: 60 },
-    { id: 2, title: 'Intelligence artificielle', description: 'IA générative pour les développeurs',
-      date: new Date('2027-02-10T14:00:00'), place: 'Sousse', maxParticipants: 50, nbParticipants: 45 },
-    { id: 3, title: 'Cybersécurité', description: 'Bonnes pratiques du développement web',
-      date: new Date('2027-03-05T10:00:00'), place: 'Sfax', maxParticipants: 30, nbParticipants: 30 },
-    { id: 4, title: 'Conférence passée', description: 'Ne doit pas apparaître',
-      date: new Date('2025-05-01T10:00:00'), place: 'Tunis', maxParticipants: 30, nbParticipants: 10 }
-  ];
+  get conferences(): Conference[] {
+    return this.store.conferences;
+  }
 
   // conférences à venir, filtrées par le texte de recherche
   get filteredConferences(): Conference[] {
@@ -46,9 +42,7 @@ export class ListConf {
   }
 
   register(c: Conference): void {
-    if (this.remainingPlaces(c) > 0) {
-      c.nbParticipants++;
-    }
+    this.store.register(c.id);
   }
 
   selectConference(c: Conference): void {

@@ -18,9 +18,12 @@
 
     <button type="button" [ngClass]="buttonClass(c)"
             [disabled]="remainingPlaces(c) === 0"
-            (click)="register(c)">
+            [routerLink]="['/inscription', c.id, c.title]">
       S'inscrire
     </button>
+    <a class="child-signup-link" [routerLink]="['inscription', c.id]">
+      Inscription intégrée à la liste
+    </a>
   </div>
 } @empty {
   <p>Aucune conférence n'est enregistrée.</p>
@@ -29,3 +32,5 @@
 <app-conf [conference]="selectedConference"
           (reserve)="reserveSelectedConference($event)"
           (back)="returnToList()" />
+
+<router-outlet />

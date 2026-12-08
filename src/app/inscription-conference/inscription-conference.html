@@ -1,0 +1,20 @@
+<section class="signup-card">
+  @if (conference(); as selected) {
+    <p class="eyebrow">Inscription à la conférence</p>
+    <h2>{{ selected.title }}</h2>
+    <p>Identifiant de la conférence : <strong>{{ id() }}</strong></p>
+    <p>{{ selected.date | date:'dd/MM/yyyy à HH:mm' }} · {{ selected.place }}</p>
+    <p>Places disponibles : {{ selected.maxParticipants - selected.nbParticipants }}</p>
+    <div class="actions">
+      <a routerLink="/list-conf">Retour aux conférences</a>
+      <button type="button" [disabled]="selected.nbParticipants >= selected.maxParticipants"
+              (click)="confirmRegistration()">
+        {{ selected.nbParticipants >= selected.maxParticipants ? 'Conférence complète' : 'Confirmer l’inscription' }}
+      </button>
+    </div>
+  } @else {
+    <h2>Conférence introuvable</h2>
+    <p>Aucune conférence ne correspond à l’identifiant {{ id() }}.</p>
+    <a routerLink="/list-conf">Retour aux conférences</a>
+  }
+</section>

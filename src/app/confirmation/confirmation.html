@@ -1,0 +1,11 @@
+<section class="confirmation-card" role="status">
+  <p class="check">✓</p>
+  <h2>Inscription confirmée</h2>
+  @if (conference(); as selected) {
+    <p>Votre place pour <strong>{{ selected.title }}</strong> est réservée.</p>
+    <p>Identifiant de la conférence : {{ id() }}</p>
+  } @else {
+    <p>La réservation a été prise en compte.</p>
+  }
+  <a routerLink="/list-conf">Retour aux conférences</a>
+</section>
